@@ -24,7 +24,7 @@ class ClientsService(BaseService):
         extra_filter = {"include": include} if include else None
         return self._post_get(
             method="getClient",
-            result_key="clients",
+            result_key="client",
             model_cls=ClientDTO,
             page=page,
             limit=limit,

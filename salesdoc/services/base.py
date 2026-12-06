@@ -43,7 +43,10 @@ class BaseService:
 
         raw = self._transport.execute(method=method, params=params, filial_id=filial_id)
         result_data = raw.get("result", {})
-        items_raw = result_data.get(result_key, [])
+        items_raw = result_data.get(result_key)
+        if items_raw is None:
+            # Fallback for singular vs plural (e.g. payment vs payments, balance vs balances)
+            items_raw = result_data.get(result_key.rstrip("s"), [])
 
         items: List[T] = []
         for item_dict in items_raw:

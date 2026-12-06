@@ -29,7 +29,7 @@ class ClientDTO(BaseSalesDocModel):
     code_1c: Optional[str] = Field(default=None, alias="code_1C")
     name: str
     address: Optional[str] = None
-    phone: Optional[str] = None
+    phone: Optional[str] = Field(default=None, alias="tel")
     inn: Optional[str] = None
     category_id: Optional[str] = None
     category_code_1c: Optional[str] = Field(default=None, alias="category_code_1C")
