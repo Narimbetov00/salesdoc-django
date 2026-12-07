@@ -22,7 +22,7 @@ class FinanceService(BaseService):
         """To'lovlar ro'yxatini olish (getPayment)."""
         return self._post_get(
             method="getPayment",
-            result_key="payments",
+            result_key="payment",
             model_cls=PaymentDTO,
             page=page,
             limit=limit,
@@ -59,7 +59,7 @@ class FinanceService(BaseService):
 
         return self._batch_set(
             method="setPayment",
-            group_key="payments",
+            group_key="payment",
             items=raw_items,
             filial_id=filial_id,
         )

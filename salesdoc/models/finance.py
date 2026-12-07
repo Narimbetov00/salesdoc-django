@@ -17,6 +17,7 @@ class PaymentDTO(BaseSalesDocModel):
     agent_id: Optional[str] = None
     agent_code_1c: Optional[str] = Field(default=None, alias="agent_code_1C")
     payment_type_id: Optional[str] = None
+    cashbox_id: Optional[str] = None
     amount: float
     comment: Optional[str] = None
 
@@ -26,18 +27,28 @@ class PaymentDTO(BaseSalesDocModel):
             d["CS_id"] = self.cs_id
         if self.sd_id:
             d["SD_id"] = self.sd_id
-        if self.code_1c:
-            d["code_1C"] = self.code_1c
+        if self.code_1c or self.cs_id:
+            d["code_1C"] = self.code_1c or self.cs_id
         if self.doc_date:
-            d["doc_date"] = self.doc_date
-        if self.client_id:
-            d["client_id"] = self.client_id
-        if self.client_code_1c:
-            d["client_code_1C"] = self.client_code_1c
-        if self.agent_id:
-            d["agent_id"] = self.agent_id
+            d["paymentDate"] = self.doc_date
+        if self.client_id or self.client_code_1c:
+            client_obj: Dict[str, Any] = {}
+            if self.client_id:
+                client_obj["SD_id"] = self.client_id
+            if self.client_code_1c:
+                client_obj["code_1C"] = self.client_code_1c
+            d["client"] = client_obj
+        if self.agent_id or self.agent_code_1c:
+            agent_obj: Dict[str, Any] = {}
+            if self.agent_id:
+                agent_obj["SD_id"] = self.agent_id
+            if self.agent_code_1c:
+                agent_obj["code_1C"] = self.agent_code_1c
+            d["agent"] = agent_obj
         if self.payment_type_id:
-            d["payment_type_id"] = self.payment_type_id
+            d["paymentType"] = {"SD_id": self.payment_type_id}
+        if self.cashbox_id:
+            d["cashbox"] = {"SD_id": self.cashbox_id}
         if self.comment:
             d["comment"] = self.comment
         return d
